@@ -9,11 +9,25 @@ import urllib.request
 from datetime import datetime, timezone
 
 QUELLE = "https://wver.de/karten_messwerte/Messdatenportal/aktuelle_Werte_Talsperre.html"
+PLAN = "https://wver.de/karten_messwerte/Messdatenportal/Messdaten/Rurtalsperre%20Hauptsee%20BetriebsplanWasserspiegelDay.Cmd.{}.json"
 ZEILE = "Rurtalsperre Hauptsee OW"
 
 
 def zahl(s):
     return float(s.strip().replace(".", "").replace(",", "."))
+
+
+def plan(name, tag):
+    """Wert des Betriebsplans (Stauziel oder Vollstau) für den Tag, sonst None."""
+    try:
+        req = urllib.request.Request(PLAN.format(name), headers={"User-Agent": "seeblick-pegel/1.0"})
+        d = json.loads(urllib.request.urlopen(req, timeout=30).read().decode("latin-1"))
+        for ts, wert, _ in d["data"]:
+            if ts[:10] == tag and wert is not None and 250 <= wert <= 290:
+                return round(wert, 2)
+    except Exception as e:
+        print("Plan", name, "nicht lesbar:", e)
+    return None
 
 
 def main():
@@ -33,6 +47,8 @@ def main():
         "nhn": round(nhn, 2),
         "inhalt": round(inhalt, 2),
         "zeit": f"{j}-{mo}-{t}T{h}:{mi}",
+        "stauziel": plan("Stauziel", f"{j}-{mo}-{t}"),
+        "vollstau": plan("Vollstau", f"{j}-{mo}-{t}"),
         "ort": "Rurtalsperre Schwammenauel, Hauptsee",
         "quelle": "Wasserverband Eifel-Rur",
         "quelle_url": QUELLE,
