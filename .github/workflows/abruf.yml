@@ -1,0 +1,24 @@
+name: Pegel abrufen
+on:
+  schedule:
+    - cron: "7 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: abruf
+jobs:
+  abruf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 abruf.py
+      - name: Speichern
+        run: |
+          if [ -n "$(git status --porcelain pegel.json)" ]; then
+            git config user.name "pegel-abruf"
+            git config user.email "pegel-abruf@users.noreply.github.com"
+            git add pegel.json
+            git commit -m "Pegel $(python3 -c 'import json;d=json.load(open("pegel.json"));print(d["zeit"], d["wert"])')"
+            git push
+          fi
