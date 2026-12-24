@@ -1,12 +1,12 @@
 {
- "wert": 271.19,
- "nhn": 271.32,
- "inhalt": 124.88,
- "zeit": "2026-12-24T10:00",
+ "wert": 271.2,
+ "nhn": 271.33,
+ "inhalt": 124.95,
+ "zeit": "2026-12-24T19:00",
  "stauziel": 273.86,
  "vollstau": 280.5,
  "ort": "Rurtalsperre Schwammenauel, Hauptsee",
  "quelle": "Wasserverband Eifel-Rur",
  "quelle_url": "https://wver.de/karten_messwerte/Messdatenportal/aktuelle_Werte_Talsperre.html",
- "abgerufen": "2026-12-24T10:04Z"
+ "abgerufen": "2026-12-24T18:37Z"
 }
